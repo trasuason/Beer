@@ -1,0 +1,74 @@
+﻿@model List<Beer.Models.Products>
+
+<h2 class="mb-4 fw-bold">🍺 Danh sách sản phẩm</h2>
+
+<a href="@Url.Action("Create","Products")" class="btn btn-success mb-3 ">
+    ➕ Thêm sản phẩm
+</a>
+@using (Html.BeginForm("Index", "Products", FormMethod.Get, new { @class = "d-flex flex-row align-items-center flex-wrap mb-4" }))
+{
+    <label for="search" class="mx-2 my-1"><i class="bi bi-search"></i> Tìm</label>
+    <div class="input-group w-auto">
+        <input type="search" value="@ViewBag.search" class="form-control" id="search" name="search" placeholder="Nhập tên bia..." value="@Request.QueryString["search"]" />
+        <button class="btn btn-primary" type="submit">GO</button>
+    </div>
+}
+
+<div class="row g-4">
+
+    @foreach (var item in Model)
+    {
+        <div class="col-md-4 col-lg-3">
+            <div class="card h-100 shadow-sm border-0 product-card">
+
+                <img src="https://via.placeholder.com/300x200"
+                     class="card-img-top"
+                     alt="@item.ProductName">
+
+                <div class="card-body d-flex flex-column">
+
+                    <h5 class="card-title fw-semibold">@item.ProductName</h5>
+
+                    @*<p class="card-text text-muted mb-2" type="hidden">
+                        ID: @item.ProductId
+                    </p>*@
+                    <p class="card-text text-muted mb-2">
+                        @item.Price vnd
+                    </p>
+                    <p class="card-text text-muted mb-2">
+                       Sản Xuất: @item.Origin 
+                    </p>
+
+                    <div class="mt-auto">
+                        <a href="/Products/Edit/@item.ProductId">Edit</a>
+                        <a href="/Products/Delete/@item.ProductId">Delete</a>
+                        <a href="/Products/Detail/@item.ProductId" class="btn btn-primary w-100">
+                            <i class="bi bi-cart-plus"></i> Thêm vào giỏ
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    }
+
+</div>
+
+<style>
+    .product-card {
+        border-radius: 15px;
+        transition: 0.3s ease;
+    }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+    .card-img-top {
+        border-top-left-radius: 15px;
+        border-top-right-radius: 15px;
+        object-fit: cover;
+        height: 180px;
+    }
+</style>

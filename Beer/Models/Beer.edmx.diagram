@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="e1baa76ff54f4301a924adfbb9b1a8e7" Name="Diagram1">
+        <EntityTypeShape EntityType="BeerShopDBModel.CartItems" Width="1.5" PointX="5.125" PointY="4" IsExpanded="true" />
+        <EntityTypeShape EntityType="BeerShopDBModel.Carts" Width="1.5" PointX="2.5" PointY="0.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BeerShopDBModel.Categories" Width="1.5" PointX="2.375" PointY="4" IsExpanded="true" />
+        <EntityTypeShape EntityType="BeerShopDBModel.OrderItems" Width="1.5" PointX="7.375" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BeerShopDBModel.Orders" Width="1.5" PointX="2.75" PointY="7.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BeerShopDBModel.Payments" Width="1.5" PointX="8.25" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BeerShopDBModel.Products" Width="1.5" PointX="0.5" PointY="1.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BeerShopDBModel.Reviews" Width="1.5" PointX="5.25" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BeerShopDBModel.Users" Width="1.5" PointX="5.375" PointY="7.625" IsExpanded="true" />
+        <AssociationConnector Association="BeerShopDBModel.FK__CartItems__CartI__37A5467C" ManuallyRouted="false" />
+        <AssociationConnector Association="BeerShopDBModel.FK__CartItems__Produ__38996AB5" ManuallyRouted="false" />
+        <AssociationConnector Association="BeerShopDBModel.FK__Carts__UserId__31EC6D26" ManuallyRouted="false" />
+        <AssociationConnector Association="BeerShopDBModel.FK__Products__Catego__276EDEB3" ManuallyRouted="false" />
+        <AssociationConnector Association="BeerShopDBModel.FK__OrderItem__Order__4316F928" ManuallyRouted="false" />
+        <AssociationConnector Association="BeerShopDBModel.FK__OrderItem__Produ__440B1D61" ManuallyRouted="false" />
+        <AssociationConnector Association="BeerShopDBModel.FK__Orders__UserId__3D5E1FD2" ManuallyRouted="false" />
+        <AssociationConnector Association="BeerShopDBModel.FK__Payments__OrderI__48CFD27E" ManuallyRouted="false" />
+        <AssociationConnector Association="BeerShopDBModel.FK__Reviews__Product__4D94879B" ManuallyRouted="false" />
+        <AssociationConnector Association="BeerShopDBModel.FK__Reviews__UserId__4E88ABD4" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,207 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - BeerShop</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f6f9;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            background: linear-gradient(90deg, #1e3c72, #2a5298);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.6rem;
+            letter-spacing: 1px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+            .nav-link:hover {
+                color: #ffc107 !important;
+                transform: translateY(-2px);
+            }
+
+            .nav-link.active {
+                color: #ffc107 !important;
+                border-bottom: 2px solid #ffc107;
+            }
+
+        /* ===== MAIN ===== */
+        main {
+            min-height: 70vh;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            margin-top: 30px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: #212529;
+            color: #adb5bd;
+            padding: 40px 0 20px;
+            margin-top: 60px;
+        }
+
+            .footer h5 {
+                color: #fff;
+                margin-bottom: 20px;
+            }
+
+            .footer a {
+                color: #ffc107;
+                text-decoration: none;
+                transition: 0.3s;
+            }
+
+                .footer a:hover {
+                    color: #fff;
+                    padding-left: 5px;
+                }
+
+            .footer hr {
+                border-color: rgba(255,255,255,0.1);
+            }
+
+        /* Button style */
+        .btn-primary {
+            background-color: #2a5298;
+            border: none;
+        }
+
+            .btn-primary:hover {
+                background-color: #1e3c72;
+            }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="@Url.Action("Index", "Home")">
+                <i class="bi bi-cup-straw"></i> BeerShop
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"].ToString() == "Home" ? "active" : "")"
+                           href="@Url.Action("Index", "Home")">
+                            <i class="bi bi-house-door"></i> Trang chủ
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"].ToString() == "Products" ? "active" : "")"
+                           href="@Url.Action("Index", "Products")">
+                            <i class="bi bi-grid"></i> Sản phẩm
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"].ToString() == "Categories" ? "active" : "")"
+                           href="@Url.Action("Index", "Categories")">
+                            <i class="bi bi-tags"></i> Danh mục
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"].ToString() == "Carts" ? "active" : "")"
+                           href="@Url.Action("Index", "Carts")">
+                            <i class="bi bi-shop"></i> Thương hiệu
+                        </a>
+                    </li>
+                </ul>
+
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-cart"></i> Giỏ hàng
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-person-circle"></i> Tài khoản
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== CONTENT ===== -->
+    <div class="container">
+        <main>
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+
+                <div class="col-md-4">
+                    <h5><i class="bi bi-info-circle"></i> Về chúng tôi</h5>
+                    <p>
+                        BeerShop - Điểm đến của những tín đồ bia 🍺<br>
+                        Đa dạng sản phẩm, giá tốt, giao hàng nhanh.
+                    </p>
+                </div>
+
+                <div class="col-md-4">
+                    <h5><i class="bi bi-link"></i> Liên kết nhanh</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="@Url.Action("Index", "Home")">Trang chủ</a></li>
+                        <li><a href="@Url.Action("Index", "Products")">Sản phẩm</a></li>
+                        <li><a href="@Url.Action("Index", "Categories")">Danh mục</a></li>
+                        <li><a href="@Url.Action("Index", "Carts")">Carts</a></li>
+                        <li><a href="#">Liên hệ</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4">
+                    <h5><i class="bi bi-share"></i> Kết nối</h5>
+                    <p>
+                        <i class="bi bi-facebook"></i> Facebook<br>
+                        <i class="bi bi-instagram"></i> Instagram<br>
+                        <i class="bi bi-envelope"></i> support@beershop.vn
+                    </p>
+                </div>
+            </div>
+
+            <hr>
+            <p class="text-center mb-0">
+                &copy; @DateTime.Now.Year - BeerShop. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    @RenderSection("scripts", required: false)
+</body>
+</html>
